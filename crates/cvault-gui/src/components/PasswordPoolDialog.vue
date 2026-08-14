@@ -55,6 +55,8 @@
               <el-icon><View v-if="!revealed" /><Hide v-else /></el-icon>
               <span>{{ revealed ? '隐藏全部' : '查看全部' }}</span>
             </el-button>
+            <el-button link type="primary" @click="importPool">导入</el-button>
+            <el-button link type="primary" @click="exportPool" :disabled="passwordPool.passwords.length === 0">导出</el-button>
             <el-button v-if="passwordPool.passwords.length > 0" link type="danger" @click="clearAll">全部移除</el-button>
           </div>
         </div>
@@ -92,7 +94,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { Key, View, Hide } from '@element-plus/icons-vue';
-import { usePasswordPool } from '../stores/passwordPool';
+import { usePasswordPool, parsePasswordPoolVault, serializePasswordPoolVault, encryptText, decryptText } from '../stores/passwordPool';
+import { pickFiles, pickSaveFile } from '../utils/dialog';
+import { readTextFile, writeTextFile } from '@tauri-apps/plugin-fs';
 import { ElMessage } from 'element-plus';
 
 const props = defineProps<{
@@ -131,6 +135,62 @@ function removePassword(id: string) {
 
 function clearAll() {
   passwordPool.clearAll();
+}
+
+async function importPool() {
+  try {
+    const filePaths = await pickFiles('导入密码池', [{ name: 'Vault 密码库', extensions: ['vault'] }]);
+    if (!filePaths.length) return;
+
+    const encryptedText = await readTextFile(filePaths[0]);
+    let yamlText: string;
+    try {
+      yamlText = await decryptText(encryptedText);
+    } catch (decryptError) {
+      // 如果解密失败，尝试作为明文YAML导入（兼容未加密文件）
+      yamlText = encryptedText;
+    }
+    
+    const imported = parsePasswordPoolVault(yamlText);
+    if (!imported.length) {
+      ElMessage.warning('导入文件为空或不是有效的 vault YAML 格式');
+      return;
+    }
+
+    let added = 0;
+    for (const entry of imported) {
+      if (passwordPool.addPassword(entry.password, entry.label)) {
+        added += 1;
+      }
+    }
+
+    if (added === 0) {
+      ElMessage.info('导入的密码已全部存在于当前密码池');
+    } else {
+      ElMessage.success(`已导入 ${added} 个密码` + (added < imported.length ? `，跳过 ${imported.length - added} 个重复项` : ''));
+    }
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '导入失败');
+  }
+}
+
+async function exportPool() {
+  try {
+    if (passwordPool.passwords.length === 0) {
+      ElMessage.warning('当前密码池为空，无法导出');
+      return;
+    }
+
+    const target = await pickSaveFile('导出密码池', [{ name: 'Vault 密码库', extensions: ['vault'] }]);
+    if (!target) return;
+
+    const yamlText = serializePasswordPoolVault(passwordPool.passwords);
+    const encryptedText = await encryptText(yamlText);
+    await writeTextFile(target, encryptedText);
+    ElMessage.success(`已导出 ${passwordPool.passwords.length} 个密码到 ${target}`);
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '导出失败');
+  }
 }
 
 async function copyPassword(pwd: string) {

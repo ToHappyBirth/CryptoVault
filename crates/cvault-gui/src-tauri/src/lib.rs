@@ -5,6 +5,7 @@ use tauri::Manager;
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
         .invoke_handler(tauri::generate_handler![
             commands::encrypt,
             commands::decrypt,
@@ -28,6 +29,8 @@ pub fn run() {
                 if let Some(icon) = app.default_window_icon() {
                     let _ = window.set_icon(icon.clone());
                 }
+                // 确保窗口居中显示（覆盖 decorations:false 时可能的定位偏移）
+                let _ = window.center();
             }
             Ok(())
         })

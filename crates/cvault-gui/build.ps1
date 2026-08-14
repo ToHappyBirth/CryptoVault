@@ -157,6 +157,7 @@ if (Test-Path $PnpmStore) {
 Write-Host "========================================" -ForegroundColor Cyan
 
 # 完成
+# echo -n "Q1W2E3R4T5Y6U7I8O9P0[-]=q1w2e3r4t5y6u7i8o9p0[-]=" | md5sum
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host " 构建完成！保留的产物：" -ForegroundColor Green
 Write-Host "   EXE:  $ExePath" -ForegroundColor White
