@@ -1,0 +1,274 @@
+/* ============================================================
+ * 共享布局样式 - 上(工具行) 中(列表) 下(状态行) 三段式
+ *
+ * 关键设计：
+ *  - 使用 position:absolute 铺满父级容器，让列表高度完全独立
+ *    不依赖祖父级 flex/grid 布局链
+ *  - 内部使用 flex column 三段式：
+ *    工具行 (auto) / 列表 (1 1 0) / 状态栏 (auto)
+ *  - 列表区直接撑满剩余空间
+ *
+ * 颜色统一通过 CSS 变量驱动（theme.css）：
+ *  - 浅色：白底黑字
+ *  - 深色：黑灰底 + 暖白字
+ *
+ * 父级需要 position: relative，否则绝对定位会参照到更上层
+ * ============================================================ */
+.cvault-view {
+  position: absolute;
+  inset: 0;                       /* top:0 right:0 bottom:0 left:0 */
+  display: flex;
+  flex-direction: column;
+  background: var(--cv-bg-app);
+  color: var(--cv-text-primary);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.cvault-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--cv-bg-toolbar);
+  border-bottom: 1px solid var(--cv-border);
+  flex-shrink: 0;          /* 固定不会被列表压缩 */
+  height: auto;
+  min-height: 56px;
+  box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.cvault-toolbar .filter-section {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cvault-toolbar .filter-label {
+  color: var(--cv-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.cvault-toolbar .filter-input {
+  width: 220px;
+}
+
+.cvault-toolbar :deep(.el-input__wrapper) {
+  background: var(--cv-bg-app);
+  box-shadow: 0 0 0 1px var(--cv-border-strong) inset !important;
+  border-radius: 5px;
+}
+
+.cvault-toolbar :deep(.el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px var(--cv-primary) inset !important;
+}
+
+.cvault-toolbar :deep(.el-input__inner) {
+  color: var(--cv-text-primary);
+}
+
+.cvault-toolbar :deep(.el-input__inner::placeholder) {
+  color: var(--cv-text-placeholder);
+}
+
+.cvault-table {
+  min-height: 0;
+  min-width: 0;
+  /* 在 cvault-view flex column 中占满中间剩余空间 */
+  flex: 1 1 0;
+  overflow: hidden;
+  padding: 10px 14px;
+  background: var(--cv-bg-app);
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease;
+}
+
+/* 让内部 el-table 撑满 cvault-table 容器。
+   Element Plus 默认 .el-table { height: fit-content }，必须用 !important 覆盖。*/
+.cvault-table :deep(.el-table),
+.cvault-table :deep(.el-table--fit),
+.cvault-table :deep(.el-table--scrollable-y),
+.cvault-table :deep(.el-table--scrollable-x) {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  width: 100%;
+  background: var(--cv-bg-card);
+  color: var(--cv-text-primary);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px var(--cv-shadow);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.cvault-table :deep(.el-table__inner-wrapper) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 让 body-wrapper 真正成为可滚动容器 */
+.cvault-table :deep(.el-table__body-wrapper) {
+  width: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.cvault-table :deep(.el-table th.el-table__cell) {
+  background: var(--cv-bg-toolbar);
+  color: var(--cv-text-secondary);
+  border-color: var(--cv-border);
+  font-weight: 600;
+}
+
+.cvault-table :deep(.el-table td.el-table__cell) {
+  background: var(--cv-bg-card);
+  color: var(--cv-text-primary);
+  border-color: var(--cv-border);
+}
+
+.cvault-table :deep(.el-table--striped .el-table__body tr.el-table__row--striped td) {
+  background: var(--cv-bg-row-hover);
+}
+
+.cvault-table :deep(.el-table--enable-row-hover .el-table__body tr:hover > td) {
+  background: var(--cv-bg-row-hover) !important;
+}
+
+.cvault-table :deep(.el-table__empty-block) {
+  background: var(--cv-bg-card);
+}
+
+/* 底部状态/操作行：扁平贴底样式，与窗体背景融为一体
+   作为 cvault-view flex column 的最后一行，自然落在底部 */
+.cvault-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: transparent;
+  border-top: 1px solid var(--cv-border);
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+  height: auto;
+  min-height: 56px;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease;
+}
+
+.cvault-statusbar .status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.cvault-statusbar .status-center {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cvault-statusbar .status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cvault-statusbar .stat-text {
+  color: var(--cv-text-secondary);
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.cvault-statusbar .stat-text strong {
+  color: var(--cv-text-primary);
+  font-weight: 600;
+  margin: 0 2px;
+  transition: color 0.25s ease;
+}
+
+.status-pending { color: var(--cv-text-secondary); font-weight: 600; }
+.status-progress { color: var(--cv-primary); font-weight: 600; }
+.status-completed { color: var(--cv-success); font-weight: 700; font-size: 16px; }
+.status-error { color: var(--cv-danger); font-weight: 600; }
+
+/* 添加按钮（绿色强调） */
+.btn-add {
+  background: var(--cv-success);
+  border-color: var(--cv-success);
+  color: #fff;
+}
+.btn-add:hover {
+  filter: brightness(1.05);
+}
+
+/* 设置密码按钮（蓝色） */
+.btn-password {
+  background: var(--cv-primary);
+  border-color: var(--cv-primary);
+  color: #fff;
+}
+.btn-password:hover {
+  filter: brightness(1.05);
+}
+
+/* 密码池按钮（紫色） */
+.btn-pool {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+.btn-pool:hover {
+  filter: brightness(1.05);
+}
+
+.password-check {
+  font-size: 16px;
+  margin-left: 2px;
+}
+
+/* 复选框行 */
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--cv-bg-row-hover);
+  border: 1px solid var(--cv-border);
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--cv-text-secondary);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.option-row :deep(.el-checkbox__label) {
+  color: var(--cv-text-secondary);
+  font-size: 13px;
+  padding-left: 4px;
+  transition: color 0.25s ease;
+}
+
+/* 进度条样式 */
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.progress-cell :deep(.el-progress) {
+  flex: 1;
+}

@@ -1,0 +1,699 @@
+/* ============================================================
+ * 全局主题变量 + 深色模式样式
+ *
+ * 主题由 <html data-theme="..."> 控制：
+ *  - 不设 data-theme（或 'light'）：使用原有浅色方案（白底蓝紫按钮）
+ *  - data-theme="dark"：Chrome 深色风格
+ *      背景 #202124（深黑灰）
+ *      主文字 #a8c7fa（Google Blue 80 浅蓝白）
+ *      次文字 #9aa0a6（Google Grey 500 中性灰）
+ *      按钮 / 强调色与主文字一致（浅蓝白 #a8c7fa）
+ *      错误提示 #f28b82（Chrome red 80）
+ *
+ * 适用范围：标题栏、tabs、工具栏、表格、按钮、输入框、弹窗、
+ *          select / radio / checkbox、message、滚动条等全局 UI。
+ * ============================================================ */
+
+:root,
+html {
+  /* 浅色（默认）—— 复用 App.vue 原有色系 */
+  --cv-bg-app: #E8E8E8;
+  --cv-bg-card: #ffffff;
+  --cv-bg-toolbar: #ffffff;
+  --cv-bg-input: #ffffff;
+  --cv-bg-row-hover: #d8d8d8;
+  --cv-text-primary: #2c3e50;
+  --cv-text-secondary: #606266;
+  --cv-text-placeholder: #a8abb2;
+  --cv-border: #d8d8d8;
+  --cv-border-strong: #dcdfe6;
+  --cv-primary: #3b82f6;
+  --cv-primary-hover: #2563eb;
+  --cv-success: #67c23a;
+  --cv-danger: #f56c6c;
+  --cv-warning: #e6a23c;
+  --cv-shadow: rgba(0, 0, 0, 0.08);
+
+  /* 标题栏渐变 */
+  --cv-titlebar-bg: linear-gradient(180deg, #ffffff 0%, #f0f2f5 100%);
+  --cv-titlebar-border: #d8d8d8;
+
+  /* 关闭按钮 hover */
+  --cv-close-hover-bg: #f56c6c;
+  --cv-close-hover-fg: #ffffff;
+}
+
+:root[data-theme="dark"],
+html[data-theme="dark"] {
+  /* 深色（参考 Chrome "无法访问您的文件" 页面配色）：
+     - 背景：Chrome dark #202124
+     - 主文字：Google Blue 80 (#a8c7fa) 浅蓝白
+     - 次文字：Google Grey 500 (#9aa0a6) 中性灰
+     - 主色按钮 / 强调色：浅蓝白（与主文字一致）
+   */
+  --cv-bg-app: #202124;          /* Chrome dark 背景 */
+  --cv-bg-card: #2a2a2e;         /* 略浅卡片背景 */
+  --cv-bg-toolbar: #2a2a2e;
+  --cv-bg-input: #303134;        /* 输入框更深一点便于辨识 */
+  --cv-bg-row-hover: #35363a;
+  --cv-text-primary: #a8c7fa;    /* 浅蓝白主文字（Google Blue 80） */
+  --cv-text-secondary: #9aa0a6;  /* 中性灰次文字（Google Grey 500） */
+  --cv-text-placeholder: #6c6f74;
+  --cv-border: #3c4043;          /* Chrome 中性边框 */
+  --cv-border-strong: #4a4d52;
+  --cv-primary: #a8c7fa;         /* 按钮 / 强调色与主文字一致 */
+  --cv-primary-hover: #c4dafa;
+  --cv-success: #a8c7fa;
+  --cv-danger: #f28b82;          /* 错误提示 - Chrome red 80 */
+  --cv-warning: #fdd663;         /* 警告 - Chrome yellow 80 */
+  --cv-shadow: rgba(0, 0, 0, 0.5);
+
+  /* 标题栏渐变 */
+  --cv-titlebar-bg: linear-gradient(180deg, #2a2a2e 0%, #232326 100%);
+  --cv-titlebar-border: #3c4043;
+
+  /* 关闭按钮 hover：保留警示红色 */
+  --cv-close-hover-bg: #f28b82;
+  --cv-close-hover-fg: #202124;
+}
+
+/* ============================================================
+ * 全局：让最外层背景/文字跟着主题走
+ * 直接用颜色值，不用 CSS 变量，避免 WebView2 缓存导致变量失效
+ * ============================================================ */
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+html {
+  background: #E8E8E8;
+}
+
+html[data-theme="dark"] {
+  background: #202124;
+}
+
+body {
+  background: #E8E8E8;
+  color: #2c3e50;
+}
+
+html[data-theme="dark"] body {
+  background: #202124;
+  color: #a8c7fa;
+}
+
+#app {
+  background: #E8E8E8;
+  color: #2c3e50;
+}
+
+html[data-theme="dark"] #app {
+  background: #202124;
+  color: #a8c7fa;
+}
+
+/* ============================================================
+ * 标题栏
+ * ============================================================ */
+.title-bar {
+  background: var(--cv-titlebar-bg) !important;
+  border-bottom-color: var(--cv-titlebar-border) !important;
+}
+
+.app-title {
+  color: var(--cv-text-primary) !important;
+}
+
+.win-btn {
+  color: var(--cv-text-secondary) !important;
+}
+
+.win-btn:hover {
+  background: var(--cv-bg-row-hover) !important;
+  color: var(--cv-text-primary) !important;
+}
+
+.win-close:hover {
+  background: var(--cv-close-hover-bg) !important;
+  color: var(--cv-close-hover-fg) !important;
+}
+
+/* ============================================================
+ * tabs 标签页
+ * ============================================================ */
+.cvault-tabs .el-tabs__header {
+  background: #E8E8E8 !important;
+  border-bottom-color: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__header {
+  background: #202124 !important;
+  border-bottom-color: #3c4043 !important;
+}
+
+.cvault-tabs .el-tabs__item,
+.cvault-tabs .el-tabs__item.is-top,
+.cvault-tabs .el-tabs__item.is-left,
+.cvault-tabs .el-tabs__item.is-right,
+.cvault-tabs .el-tabs__item.is-bottom {
+  background: #ffffff !important;
+  color: #606266 !important;
+  border-color: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__item,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-top,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-left,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-right,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-bottom {
+  background: #2a2a2e !important;
+  color: #9aa0a6 !important;
+  border-color: #3c4043 !important;
+}
+
+.cvault-tabs .el-tabs__item:hover,
+.cvault-tabs .el-tabs__item:hover.is-top {
+  color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__item:hover,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item:hover.is-top {
+  color: #a8c7fa !important;
+}
+
+.cvault-tabs .el-tabs__item.is-active,
+.cvault-tabs .el-tabs__item.is-active.is-top {
+  background: #ffffff !important;
+  color: #3b82f6 !important;
+  border-bottom-color: #E8E8E8 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-active,
+html[data-theme="dark"] .cvault-tabs .el-tabs__item.is-active.is-top {
+  background: #2a2a2e !important;
+  color: #a8c7fa !important;
+  border-bottom-color: #2a2a2e !important;
+}
+
+.cvault-tabs .el-tabs__active-bar {
+  background-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__active-bar {
+  background-color: #a8c7fa !important;
+}
+
+.cvault-tabs .el-tabs__nav-wrap::after {
+  background-color: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-tabs .el-tabs__nav-wrap::after {
+  background-color: #3c4043 !important;
+}
+
+/* ============================================================
+ * 卡片、工具栏、状态栏、表格（cvault-view 体系）
+ * ============================================================ */
+.cvault-view {
+  background: #E8E8E8 !important;
+  color: #2c3e50 !important;
+}
+
+html[data-theme="dark"] .cvault-view {
+  background: #202124 !important;
+  color: #a8c7fa !important;
+}
+
+.cvault-toolbar {
+  background: #ffffff !important;
+  border-bottom-color: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-toolbar {
+  background: #2a2a2e !important;
+  border-bottom-color: #3c4043 !important;
+}
+
+.cvault-toolbar .filter-label {
+  color: #606266 !important;
+}
+
+html[data-theme="dark"] .cvault-toolbar .filter-label {
+  color: #9aa0a6 !important;
+}
+
+.cvault-table,
+.cvault-table .el-table,
+.cvault-table .el-table--fit,
+.cvault-table .el-table--border,
+.cvault-table .el-table__inner-wrapper,
+.cvault-table .el-table__header-wrapper,
+.cvault-table .el-table__body-wrapper,
+.cvault-table .el-table__empty-block,
+.cvault-table .el-table__empty-text {
+  background: #ffffff !important;
+  color: #2c3e50 !important;
+}
+
+html[data-theme="dark"] .cvault-table,
+html[data-theme="dark"] .cvault-table .el-table,
+html[data-theme="dark"] .cvault-table .el-table--fit,
+html[data-theme="dark"] .cvault-table .el-table--border,
+html[data-theme="dark"] .cvault-table .el-table__inner-wrapper,
+html[data-theme="dark"] .cvault-table .el-table__header-wrapper,
+html[data-theme="dark"] .cvault-table .el-table__body-wrapper,
+html[data-theme="dark"] .cvault-table .el-table__empty-block,
+html[data-theme="dark"] .cvault-table .el-table__empty-text {
+  background: #2a2a2e !important;
+  color: #a8c7fa !important;
+}
+
+/* Element Plus 内部 CSS 变量 - 深色下彻底覆盖 */
+.cvault-table .el-table {
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-bg-color-page: #E8E8E8;
+  --el-fill-color: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #d8d8d8;
+  --el-text-color-primary: #2c3e50;
+  --el-text-color-regular: #2c3e50;
+  --el-text-color-secondary: #606266;
+  --el-text-color-placeholder: #a8abb2;
+  --el-border-color: #d8d8d8;
+  --el-border-color-light: #d8d8d8;
+  --el-border-color-lighter: #d8d8d8;
+  --el-border-color-extra-light: #e4e7ed;
+  --el-table-border-color: #d8d8d8;
+  --el-table-header-bg-color: #E8E8E8;
+  --el-table-row-hover-bg-color: #d8d8d8;
+  --el-table-bg-color: #ffffff;
+}
+
+html[data-theme="dark"] .cvault-table .el-table {
+  --el-bg-color: #2a2a2e;
+  --el-bg-color-overlay: #2a2a2e;
+  --el-bg-color-page: #202124;
+  --el-fill-color: #2a2a2e;
+  --el-fill-color-blank: #2a2a2e;
+  --el-fill-color-light: #35363a;
+  --el-text-color-primary: #a8c7fa;
+  --el-text-color-regular: #a8c7fa;
+  --el-text-color-secondary: #9aa0a6;
+  --el-text-color-placeholder: #6c6f74;
+  --el-border-color: #3c4043;
+  --el-border-color-light: #3c4043;
+  --el-border-color-lighter: #3c4043;
+  --el-border-color-extra-light: #3c4043;
+  --el-table-border-color: #3c4043;
+  --el-table-header-bg-color: #2a2a2e;
+  --el-table-row-hover-bg-color: #35363a;
+  --el-table-bg-color: #2a2a2e;
+}
+
+.cvault-table th.el-table__cell {
+  /* 浅色表头：与全局背景 #E8E8E8 同色，视觉柔和统一 */
+  background: #E8E8E8 !important;
+  color: #2c3e50 !important;
+  border-color: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-table th.el-table__cell {
+  background: #35363a !important;
+  color: #9aa0a6 !important;
+  border-color: #3c4043 !important;
+}
+
+.cvault-table td.el-table__cell {
+  background: #ffffff !important;
+  color: #2c3e50 !important;
+  border-color: #eef0f4 !important;
+}
+
+html[data-theme="dark"] .cvault-table td.el-table__cell {
+  background: #2a2a2e !important;
+  color: #a8c7fa !important;
+  border-color: #3c4043 !important;
+}
+
+.cvault-table tr.el-table__row:hover > td.el-table__cell {
+  /* 浅色行 hover：与全局 #E8E8E8 同色系柔和灰 */
+  background: #d8d8d8 !important;
+}
+
+html[data-theme="dark"] .cvault-table tr.el-table__row:hover > td.el-table__cell {
+  background: #35363a !important;
+}
+
+.cvault-table .el-table__row--striped td.el-table__cell {
+  /* 浅色斑马纹：同色系柔和分层 */
+  background: #f0f0f0 !important;
+}
+
+html[data-theme="dark"] .cvault-table .el-table__row--striped td.el-table__cell {
+  background: #2a2a2e !important;
+}
+
+/* ============================================================
+ * 复选框 - 浅色主题
+ *
+ * 策略：先通过 CSS 变量覆盖 Element Plus checkbox 内置变量
+ *       再用直接属性覆盖作为双重保险
+ *       选中态：背景与行数据字体同色（#2c3e50），对勾白色
+ * ============================================================ */
+
+/* 第一层：通过 CSS 变量覆盖 Element Plus checkbox 内置变量
+   只作用于表格内的复选框，状态栏复选框用通用规则 */
+.cvault-table .el-table .el-checkbox,
+.cvault-statusbar .el-checkbox {
+  --el-checkbox-bg-color: #ffffff;
+  --el-checkbox-input-border: 1px solid #2c3e50;
+  --el-checkbox-checked-bg-color: #2c3e50;
+  --el-checkbox-checked-input-border-color: #2c3e50;
+  --el-checkbox-checked-icon-color: #ffffff;
+  --el-checkbox-input-border-color-hover: #2c3e50;
+  --el-checkbox-checked-text-color: #2c3e50;
+}
+
+/* 第二层：全局复选框变量覆盖（非表格内的复选框） */
+.el-checkbox {
+  --el-checkbox-bg-color: #ffffff;
+  --el-checkbox-input-border: 1px solid #2c3e50;
+  --el-checkbox-checked-bg-color: #2c3e50;
+  --el-checkbox-checked-input-border-color: #2c3e50;
+  --el-checkbox-checked-icon-color: #ffffff;
+  --el-checkbox-input-border-color-hover: #2c3e50;
+  --el-checkbox-checked-text-color: #2c3e50;
+}
+
+/* 第三层：直接属性覆盖（双重保险） */
+.cvault-table .el-checkbox__inner,
+.cvault-statusbar .el-checkbox__inner,
+.el-checkbox__inner {
+  background: #ffffff !important;
+  border: 1px solid #2c3e50 !important;
+}
+
+.cvault-table .el-checkbox:hover .el-checkbox__inner,
+.cvault-statusbar .el-checkbox:hover .el-checkbox__inner,
+.el-checkbox:hover .el-checkbox__inner {
+  border-color: #2c3e50 !important;
+}
+
+/* 浅色选中态：深色填充（与行字体同色）+ 白色对勾 */
+.cvault-table .el-checkbox__input.is-checked .el-checkbox__inner,
+.cvault-table .el-checkbox__input.is-indeterminate .el-checkbox__inner,
+.cvault-statusbar .el-checkbox__input.is-checked .el-checkbox__inner,
+.cvault-statusbar .el-checkbox__input.is-indeterminate .el-checkbox__inner,
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background: #2c3e50 !important;
+  border: 1px solid #2c3e50 !important;
+}
+
+/* 选中态对勾颜色（白色） */
+.cvault-table .el-checkbox__input.is-checked .el-checkbox__inner::after,
+.cvault-statusbar .el-checkbox__input.is-checked .el-checkbox__inner::after,
+.el-checkbox__input.is-checked .el-checkbox__inner::after {
+  border-color: #ffffff !important;
+  border-right-color: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+  border-top-color: transparent !important;
+  border-left-color: transparent !important;
+}
+
+/* 半选中态中划线颜色 */
+.cvault-table .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
+.cvault-statusbar .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner::before {
+  background-color: #ffffff !important;
+}
+
+/* ============================================================
+ * 复选框 - 深色主题
+ * ============================================================ */
+html[data-theme="dark"] .cvault-table .el-table .el-checkbox,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox,
+html[data-theme="dark"] .el-checkbox {
+  --el-checkbox-bg-color: #2a2a2e;
+  --el-checkbox-input-border: 1px solid #6c6f74;
+  --el-checkbox-checked-bg-color: #a8c7fa;
+  --el-checkbox-checked-input-border-color: #a8c7fa;
+  --el-checkbox-checked-icon-color: #202124;
+  --el-checkbox-input-border-color-hover: #a8c7fa;
+  --el-checkbox-checked-text-color: #a8c7fa;
+}
+
+html[data-theme="dark"] .cvault-table .el-checkbox__inner,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__inner,
+html[data-theme="dark"] .el-checkbox__inner {
+  background: #2a2a2e !important;
+  border: 1px solid #6c6f74 !important;
+}
+
+html[data-theme="dark"] .cvault-table .el-checkbox:hover .el-checkbox__inner,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__inner,
+html[data-theme="dark"] .el-checkbox:hover .el-checkbox__inner {
+  border-color: #a8c7fa !important;
+}
+
+html[data-theme="dark"] .cvault-table .el-checkbox__input.is-checked .el-checkbox__inner,
+html[data-theme="dark"] .cvault-table .el-checkbox__input.is-indeterminate .el-checkbox__inner,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__input.is-checked .el-checkbox__inner,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__input.is-indeterminate .el-checkbox__inner,
+html[data-theme="dark"] .el-checkbox__input.is-checked .el-checkbox__inner,
+html[data-theme="dark"] .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background: #a8c7fa !important;
+  border: 1px solid #a8c7fa !important;
+}
+
+html[data-theme="dark"] .cvault-table .el-checkbox__input.is-checked .el-checkbox__inner::after,
+html[data-theme="dark"] .cvault-table .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__input.is-checked .el-checkbox__inner::after,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
+html[data-theme="dark"] .el-checkbox__input.is-checked .el-checkbox__inner::after,
+html[data-theme="dark"] .el-checkbox__input.is-indeterminate .el-checkbox__inner::before {
+  border-color: #202124 !important;
+  border-right-color: #202124 !important;
+  border-bottom-color: #202124 !important;
+}
+
+.cvault-table .el-checkbox__label,
+.cvault-statusbar .el-checkbox__label,
+.el-checkbox__label {
+  color: #2c3e50 !important;
+}
+
+html[data-theme="dark"] .cvault-table .el-checkbox__label,
+html[data-theme="dark"] .cvault-statusbar .el-checkbox__label,
+html[data-theme="dark"] .el-checkbox__label {
+  color: #a8c7fa !important;
+}
+
+.cvault-statusbar {
+  background: transparent !important;
+  border-top-color: #d8d8d8 !important;
+  color: #606266 !important;
+}
+
+html[data-theme="dark"] .cvault-statusbar {
+  background: transparent !important;
+  border-top-color: #3c4043 !important;
+  color: #9aa0a6 !important;
+}
+
+/* ============================================================
+ * 全局按钮
+ * ============================================================ */
+.el-button {
+  border-radius: 5px !important;
+}
+
+.el-button--primary {
+  background: var(--cv-primary) !important;
+  border-color: var(--cv-primary) !important;
+  color: var(--cv-close-hover-fg) !important;
+}
+
+.el-button--primary:hover {
+  background: var(--cv-primary-hover) !important;
+  border-color: var(--cv-primary-hover) !important;
+}
+
+.el-button--success {
+  background: var(--cv-success) !important;
+  border-color: var(--cv-success) !important;
+  color: var(--cv-close-hover-fg) !important;
+}
+
+.el-button--danger {
+  background: var(--cv-danger) !important;
+  border-color: var(--cv-danger) !important;
+  color: var(--cv-close-hover-fg) !important;
+}
+
+.el-button--default {
+  background: var(--cv-bg-card) !important;
+  border-color: var(--cv-border-strong) !important;
+  color: var(--cv-text-primary) !important;
+}
+
+.el-button--default:hover {
+  border-color: var(--cv-primary) !important;
+  color: var(--cv-primary) !important;
+}
+
+/* ============================================================
+ * 输入框
+ * ============================================================ */
+.el-input__wrapper,
+.el-textarea__inner {
+  background: var(--cv-bg-input) !important;
+  color: var(--cv-text-primary) !important;
+  box-shadow: 0 0 0 1px var(--cv-border-strong) inset !important;
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--cv-text-primary) !important;
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--cv-text-placeholder) !important;
+}
+
+.el-input.is-focus .el-input__wrapper,
+.el-textarea.is-focus .el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--cv-primary) inset !important;
+}
+
+/* 密码框眼睛按钮：深色下也可见 */
+.el-input__suffix .el-icon {
+  color: var(--cv-text-secondary) !important;
+}
+
+/* ============================================================
+ * 弹窗 / 对话框
+ * ============================================================ */
+.el-overlay {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.el-dialog {
+  background: var(--cv-bg-card) !important;
+  border: 1px solid var(--cv-border) !important;
+  color: var(--cv-text-primary) !important;
+}
+
+.el-dialog__title,
+.el-dialog__body {
+  color: var(--cv-text-primary) !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--cv-border) !important;
+}
+
+/* ============================================================
+ * Message / Notification（深色下也清晰）
+ * ============================================================ */
+.el-message,
+.el-notification {
+  background: var(--cv-bg-card) !important;
+  color: var(--cv-text-primary) !important;
+  border: 1px solid var(--cv-border) !important;
+}
+
+/* ============================================================
+ * select / radio / checkbox
+ * ============================================================ */
+.el-select__wrapper {
+  background: var(--cv-bg-input) !important;
+  box-shadow: 0 0 0 1px var(--cv-border-strong) inset !important;
+}
+
+.el-select__placeholder {
+  color: var(--cv-text-placeholder) !important;
+}
+
+.el-select-dropdown {
+  background: var(--cv-bg-card) !important;
+  border: 1px solid var(--cv-border) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--cv-text-primary) !important;
+}
+
+.el-select-dropdown__item.is-hovering,
+.el-select-dropdown__item:hover {
+  background: var(--cv-bg-row-hover) !important;
+}
+
+.el-radio__label,
+.el-checkbox__label {
+  color: var(--cv-text-primary) !important;
+}
+
+/* ============================================================
+ * switch 开关
+ * ============================================================ */
+.el-switch__core {
+  border-color: var(--cv-border-strong) !important;
+}
+
+/* ============================================================
+ * Radio Button 按钮组（设置主题切换用到）
+ * ============================================================ */
+.el-radio-button__inner {
+  background: var(--cv-bg-card) !important;
+  color: var(--cv-text-secondary) !important;
+  border-color: var(--cv-border-strong) !important;
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--cv-primary) !important;
+  color: var(--cv-close-hover-fg) !important;
+  border-color: var(--cv-primary) !important;
+  box-shadow: -1px 0 0 0 var(--cv-primary) !important;
+}
+
+.el-radio-button__inner:hover {
+  color: var(--cv-primary) !important;
+}
+
+/* ============================================================
+ * 进度条（深色下也清晰）
+ * ============================================================ */
+.el-progress-bar__outer {
+  background-color: var(--cv-border) !important;
+}
+
+.el-progress-bar__innerText {
+  color: var(--cv-text-secondary) !important;
+}
+
+/* ============================================================
+ * 滚动条（深色下也柔和）
+ * ============================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cv-border-strong);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cv-text-secondary);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

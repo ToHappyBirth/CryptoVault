@@ -1,0 +1,22 @@
+[package]
+name = "crypto-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ring = "0.17"
+zstd = { version = "0.13", features = ["zstdmt"] }
+tokio = { version = "1", features = ["full"] }
+rayon = "1"
+futures = "0.3"
+bytes = "1"
+thiserror = "2"
+sha2 = "0.10"
+glob = "0.3"
+rand = "0.8"
+hex = "0.4"
+tar = "0.4"
+
+[dev-dependencies]
+walkdir = "2"

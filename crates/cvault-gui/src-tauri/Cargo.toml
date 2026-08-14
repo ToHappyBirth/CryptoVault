@@ -1,0 +1,28 @@
+[package]
+name = "cvault-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+crypto-core = { path = "../../crypto-core" }
+tar = "0.4"
+tauri = { version = "2", features = ["image-png"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "rt-multi-thread", "macros", "time"] }
+num_cpus = "1"
+walkdir = "2"
+futures = "0.3"
+which = "6"
+zip = { version = "2", features = ["aes-crypto"] }
+unrar-ng = "0.7"
+sevenz-rust = { version = "0.6", features = ["aes256"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

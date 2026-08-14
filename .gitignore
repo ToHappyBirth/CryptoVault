@@ -1,0 +1,50 @@
+# Rust 编译产物
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Node.js / 前端依赖
+node_modules/
+dist/
+**/.pnpm-store/
+
+# IDE / 编辑器
+.monkeycode/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.bak
+*.orig
+*.rej
+*.log
+
+# 测试残留
+test-files/
+test-fixtures/
+test_dec_test/
+test_e2e/
+verify-test/
+
+# 调试脚本与截图
+bring_*.ps1
+click_*.ps1
+debug_*.ps1
+find_*.ps1
+place_*.ps1
+printwin_*.ps1
+scroll_*.ps1
+test_run.ps1
+verify.ps1
+test_output_dir.rs
+verify-*.png
+printwin-*.png
+
+# 系统隐藏文件
+desktop.ini
